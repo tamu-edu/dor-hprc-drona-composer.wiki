@@ -54,5 +54,5 @@ To import an environment, just click the add buton and Drona Composer will copy 
 
 ### Demo of Drona Composer
 
-To see Drona composer in action, please check out[Drona Composer Demo](![Environments](https://hprc.tamu.edu/kb/assets/images/drona_envs.png)) on the HPRC YouTube channel. Note, this is an older version of composer with with a number of current features missing.
+To see Drona composer in action, please check out a [Drona Composer Demo](https://hprc.tamu.edu/kb/assets/images/drona_envs.png) on HPRC's YouTube channel. Note, this is an older version of composer with a number of current features missing.
 
