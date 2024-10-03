@@ -33,7 +33,7 @@ The form contents are declared in File **schema.json**, in the environment's dir
 
 Every Drona Composer Form element will have additional fields. For a full list of elements, check [the form elements](DronaFormElems.md) page for a list of all available form elements.
 
-For an actual production example, check out [schema.json](schema.json) from the Generic environment that is part of ACES Drona composer 
+For an actual production example, check out [schema.json](https://hprc.tamu.edu/kb/User-Guides/Portal/Drona_composer/schema.json) from the Generic environment that is part of ACES Drona composer 
 
 
 
@@ -78,7 +78,7 @@ For an actual production example of a mapping file, check out the [maps.json](ma
 
 File **template.txt** contains a template of the job script that will be generated. In the final step, Drona composer will iterate over template.txt and **driver.sh** and replace any placeholder with the generated value.
 
-For an actual production example check out the [template.txt](template.txt) and [driver.sh](driver.sh) files from the Generic environment that is part of ACES Drona composer 
+For an actual production example check out the [template.txt](https://hprc.tamu.edu/kb/User-Guides/Portal/Drona_composer/template.txt) and [driver.sh](https://hprc.tamu.edu/kb/User-Guides/Portal/Drona_composer/driver.sh) files from the Generic environment that is part of ACES Drona composer 
 
 
 ### Adding warnings
