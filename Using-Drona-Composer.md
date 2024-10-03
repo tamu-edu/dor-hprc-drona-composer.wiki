@@ -18,7 +18,7 @@ The screenshot above shows system environments in black and environments in your
 
 Once you select an environment, additional fields relevant to the selected environment will become visible. In this case, we will show the Generic environment. The Generic environment is the most flexible, allowing you to create any job script. The next screenshot shows the expanded form, to guide you in providing all the relevant information  
 
-<img src="/kb/assets/images/drona_env_Generic.png" width="70%" center> 
+![Generic](https://hprc.tamu.edu/kb/assets/images/drona_env_Generic.png)
 
 Some of the form's fields include a module element (to easily add all the modules needed in your job script),a field to upload data and scripts, a field where you can specify what kind of accelerator (if any) you want to use, and fields to specify common job requirements and advanced Batch scheduler-specific options. For other environments, these fields would be very different and specific to that particular environment. 
 
@@ -31,8 +31,7 @@ NOTE: You are not required to enter values for all (or any) of the fields. When 
 
 The next image shows a screenshot of the preview window
 
-<img src="/kb/assets/images/drona_preview.png" width="70%" center> 
-
+![Preview](https://hprc.tamu.edu/kb/assets/images/drona_preview.png)
 
 The preview window contains various components,
 
@@ -47,15 +46,13 @@ Drona Composer will generate the job scripts based on your input. It will insert
 
 ### Importing Drona Composer Environments
 
-HPRC provides environments from a variety of research areas. These environments are available in a repository where you can import from. Next to the envionements dropdown, you will find a button with a **+** button. If you click this button, it will pop up a new window with available environments you can import. The next image shows a screenshot of the import window.
+HPRC provides environments from a variety of research areas. These environments are available in a repository where you can import from. Next to the environments dropdown, you will find a button with a **+** button. If you click this button, it will pop up a new window with available environments you can import. The next image shows a screenshot of the import window.
 
-<img src="/kb/assets/images/drona_import.png" width="70%" center>
+![Environments](https://hprc.tamu.edu/kb/assets/images/drona_import.png)
 
 To import an environment, just click the add buton and Drona Composer will copy the environment to $SCRATCH/drona_composer/environments. 
 
 ### Demo of Drona Composer
 
-To see Drona composer in action, please check out the YouTube video below. Note, that this is a older version of composer with some of the newer features missing.
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/tgpP9LPGlYQ?si=2wO6jkWka4UVIfDg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+To see Drona composer in action, please check out[Drona Composer Demo](![Environments](https://hprc.tamu.edu/kb/assets/images/drona_envs.png)) on the HPRC YouTube channel. Note, this is an older version of composer with with a number of current features missing.
 
