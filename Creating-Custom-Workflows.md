@@ -1,0 +1,156 @@
+# Creating Custom Workflows
+
+One feature of Drona Composer is that researchers can create their own environments. An environment consists of a few specification files. The next sections will discuss how to create a custom environment.    
+
+### Elements of a Workflow
+
+Aside from the system directory, Drona composer will search **$SCRATCH/drona_composer/environments** for additional environments. Every directory inside **$SCRATCH/drona_composer/environments** is considered an environment, and Drona Composer will show all of them in the environment list in the form. Once an environment is selected, the Drona composer will read various files in the environment directory to populate the form and generate the job script. Drona will look for the following files:
+
+
+* schemas.json 
+* maps.json 
+* template.txt
+* driver.sh (potentially optional in future)
+* utils.py (optional)
+
+The composer engine orchestrates the whole process. It will process File schemas.json (the File declaring all the form elements) and generate the expanded form. Once the researcher clicks the preview button, the composer engine maps input values to placeholder strings using the mapping in File maps.json. Finally, the engine replaces the placeholders in the template and diver files with actual string values.
+
+The next few sections will discuss in detail how Drona Composer processes these files to generate and submit a job script.  
+
+### Creating the Form
+
+The form contents are declared in File **schema.json**, in the environment's directory. This File contains all the individual elements that will be shown in the form. Every element will have the following minimum structure 
+
+
+    "<ElementName>": {
+          "type": "<type>",
+          "label": "<labelName>",
+          "name": "<varName>",
+          "help": "Here you can provide some extra information to assist the researcher"
+     }
+
+**ElementName** identifies the element. It's recommended that you provide a descriptive name. The **type** field designates the type of element. Every element has an assigned **label** that will be shown in the form together with the component. The **name** field designates the variable name that will store the value the researcher enters in the form. For example, in a number element (discussed next), the researcher might enter a value of 100. That value will be stored in variable **varName**. The **help** field provides an option to show additional information when hovering over the label. The **help** field is optional (in theory, the name and label fields are also optional) 
+
+Every Drona Composer Form element will have additional fields. For a full list of elements, check [the form elements](DronaFormElems.md) page for a list of all available form elements.
+
+For an actual production example, check out [schema.json](schema.json) from the Generic environment that is part of ACES Drona composer 
+
+
+
+#### Conditional expressions
+
+The above section showed all the currently available elements. By default, Drona composr will show all of these elements. However, many environments might only want to show certain elements depending on the selected values in other elements. For example, Drona composer provides the **condition** field for this. This field can be added to any element. 
+
+    
+    "condition": "<ElementName>.value1
+
+In the above example, the element containing the **condition** will only be shown if another element **ElementName** has been selected with a value op value1. 
+
+### Mapping input values to placeholders
+
+The **template.txt** and **driver.sh** files contain placeholder values that will be replaced with actual string values in the final step. To generate the placeholder values, Drona uses a mapping from input values (that the researcher provided in the form) to placeholder values. The mappings are declared in the mapping file **mapping.json**. This is a JSON-formatted text file with a list of mappings. The syntax for every element in the list is as follows;
+
+```
+"placeholder" : "[STRINGELEM ]+"
+```
+
+where STRINGELEM can be any of the following
+
+* a variable, designated by $variable
+* a function call, designated by !some_function($var1, ... , $varN)
+* a string literal
+
+$variable is the name field in an element defined in schemas.json. When evaluating, this will store the value the researcher provided in the form. The function call is a call to a function that is defined in file **utils.py** 
+
+For example, suppose schema.json defined elements with names *cores*, *time*, *mem*, and *version*. The snippet below shows a maps.json file with two placeholders.
+
+
+    
+     {
+        "batchopts": “!retrieve_batch_opts($cores, $time, $memory)”,
+        “MODULE”:  “module load Matlab/$version”
+     }
+
+
+For an actual production example of a mapping file, check out the [maps.json](maps.json) and [utils.py](utils.py) files from the Generic environment that is part of ACES Drona composer 
+
+### Substituting placeholders
+
+File **template.txt** contains a template of the job script that will be generated. In the final step, Drona composer will iterate over template.txt and **driver.sh** and replace any placeholder with the generated value.
+
+For an actual production example check out the [template.txt](template.txt) and [driver.sh](driver.sh) files from the Generic environment that is part of ACES Drona composer 
+
+
+### Adding warnings
+
+Drona composer provides an option to add warnings to the preview window. This can be used to provide feedback to the researcher based on values entered in the form, for example, on the ACES clusters the maximum walltime for PVC jobs (i.e. jobs where the researcher requests a PVC GPU) is 2 days. The screenshot below shows the warning when the researcher requests one or multiple PVC GPUs and a five-day walltime.
+
+![Drona Warning](/kb/assets/images/drona_warning.png)
+
+To add the warning, you can call the following convenience function inside any Python function definition in utils.py
+
+    
+    drona_add_warning(String)
+
+
+For example, above, we saw a screenshot of a warning when a researcher requests a PVC and a wall time of more than two days. The snippet below is actual code from utils.py in  the Generic environment that adds the warning: 
+
+
+    if gpu == "PVC" and total_hours > (24*2):
+        drona_add_warning("Requested  walltime "+walltime+" (hh:mm). Reducing to max of 48 hours in GPU/PVC queues")
+
+
+
+The Drona engine will iterate over all the warnings and show them in the preview window. In future versions of the Composer, we might add options to add severity levels for warnings.
+
+### Adding additional files
+
+By default Drona composer will process (substitute placeholders, preview,  and copy to the job directory) the following two files:
+
+* template.txt (which typically is the job script that is being created)
+* driver.sh 
+
+This is sufficient for most environments, but for more advanced environments, it's possible that additional files need to be processed. For example, some environments might require different templates, depending on the input the researcher provided in the form. Drona Composer provides two ways to accomplish this.  
+
+#### Statically adding files
+
+You can specify a list of additional files Drona composer will process in a JSON file named **additional_files.json**. Suppose we have two Python scripts that will be executed in our environment, named pre_process.py and  post_process.py. The format of this JSON file will be as follows:
+
+
+    {
+        "files" : ["pre_process.py","post_process.py"]
+    } 
+
+
+Drona composer will look for File **additional_files.json** in the environment directory and include all the entries as additional files to be processed. In the example, pre_process.py and post_process.py will be handled like driver.sh and template.txt. Any placeholders will be substituted and shown in the fully editable preview window. Once the researcher clicks the submit button, those files will be copied to the job directory.  
+
+#### Dynamically adding files
+
+Another way to add additional files is to call the following convenience function inside any Python function definition in utils.py
+
+    
+    drona_add_additional_file(String)
+
+
+
+As you can see, this is very similar to the convenience function to add warnings, discussed above. As an example, Let's suppose we have an environment that needs to run a pre-processing step that depends on the values the researcher provided in the form.
+
+    if gpu == "PVC":
+        drona_add_additional_file("pre_process_pvc.py")
+    else:
+        drona_add_additional_file("pre_process.py")
+
+
+In the above example, if the researcher selected a PVC GPU, it will include a specialized preprocessing script (pre_process_pvc.py). The files that are added dynamically will be handled exactly the same as driver.sh and template.txt. Any placeholders will be substituted and they  will be shown in the fully editable preview window. Once the researcher clicks the submit button, those files will be copied to the job directory. 
+
+
+### Adding additional mappings
+
+A previous section discussed the mapping from input values the researcher provided in the form to placeholders that will be substituted in the template files (e.g., template.txt and driver.sh). The mapping is defined in File **maps.json**. Drona also provides a function to add dynamic mappings. This is very useful for cases where multiple placeholders depend on similar input variables and conditions. To add mappings dynamically, use the following function
+
+
+    
+    drona_add_mapping(String,String)
+
+where the first String represents the left-hand side of the mapping and the second String represents the righthand side of the mapping.
+
