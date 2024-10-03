@@ -1,9 +1,5 @@
 Drona Composer provides a 100% graphical interface to create and run any workflow without the need to write a Slurm script or even be aware of Slurm syntax. It guides you to provide the relevant information to generate and submit a job for many different workflows and environments. 
 
-### Accesing Drona Composer
-
-Drona is available on all [HPRC Portals](/kb/User-Guides/Portal/#how-to-access). Once you log in to your favorite portal, go to the **Jobs** tab and select **Drona Composer**. This will open a new window showing the Drona composer interface. 
-
 ### Drona Environments
 
 Drona provides a number environments to choose from. The image below shows a screenshot of the Drona composer interface with a dropdown menu of some of the environments.
