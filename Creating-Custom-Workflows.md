@@ -72,7 +72,7 @@ For example, suppose schema.json defined elements with names *cores*, *time*, *m
      }
 
 
-For an actual production example of a mapping file, check out the [maps.json](maps.json) and [utils.py](utils.py) files from the Generic environment that is part of ACES Drona composer 
+For an actual production example of a mapping file, check out the [maps.json](https://hprc.tamu.edu/kb/User-Guides/Portal/Drona_composer/maps.json) and [utils.py](https://hprc.tamu.edu/kb/User-Guides/Portal/Drona_composer/utils.py) files from the Generic environment that is part of ACES Drona composer 
 
 ### Substituting placeholders
 
