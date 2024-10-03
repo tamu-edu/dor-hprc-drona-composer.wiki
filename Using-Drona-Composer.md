@@ -8,7 +8,7 @@ Drona is available on all [HPRC Portals](/kb/User-Guides/Portal/#how-to-access).
 
 Drona provides a number environments to choose from. The image below shows a screenshot of the Drona composer interface with a dropdown menu of some of the environments.
 
-<img src="/kb/assets/images/drona_envs.png" width="70%" center>
+![Environments](https://hprc.tamu.edu/kb/assets/images/drona_envs.png)
 
 Drona composer checks for environments in the following two locations
 
