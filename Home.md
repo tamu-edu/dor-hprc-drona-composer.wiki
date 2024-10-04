@@ -1,3 +1,15 @@
+# Setup
+
+## Setup as an OOD passenger app
+
+Drona Composer is a Passenger Phusion app. Instead of using Ruby/RoR it uses React/Flask, so before you can use Drona Composer you need to run setup to install the dependencies. After cloning the repo inside OOD (either sys or dev directory), enther the repo directory and run the command:
+
+```
+./setup
+```
+This will install all the Python dependencies in requirements.txt. It will also create and environments directory
+
+
 # Using Drona Composer
 Drona Composer provides a 100% graphical interface to create and run any workflow without the need to write a Slurm script or even be aware of Slurm syntax. It guides you to provide the relevant information to generate and submit a job for many different workflows and environments. 
 
