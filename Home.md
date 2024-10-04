@@ -7,12 +7,36 @@ Drona Composer is a Passenger Phusion app. Instead of using Ruby/RoR it uses Rea
 ```
 ./setup
 ```
-This will install all the Python dependencies in requirements.txt. It will also create the environments directory
+This will install all the Python dependencies in requirements.txt. It will also create the **environments** directory.
+
+### Potential Installation Issues
+
+Drona Composer will check a specific user directory for environments. On HPRC clusters the location is /scratch/users/$USER. IF the cluster you are installing it on uses a different location, you will need to update the following functions in file: **views/job_composer.py**
 
 `
-./setup
+def add_environment():
+def _get_environments(): 
+
+`
+and replace line:
+
+`
+user_envs_path = f"/scratch/user/{os.getenv('USER')}/drona_composer/environments"
 `
 
+with the correct location on your cluster.
+
+Drona Composer will also use the /tmp dir to store temporary information. On HPRC clusters this is just **/tmp**. and this is hardcoded in functions:
+
+`
+machine_driver_scripts/utils.py: drona_add_additional_file(additional_file, preview_name = "", preview_order = 0)
+machine_driver_scripts/utils.py: drona_add_warning(warning)
+machine_driver_scripts/utils.py: drona_add_mapping(key, evaluation_str)
+
+machine_driver_scripts/engine.py: set_dynamic_additional_files(self, env_path, params)
+machine_driver_scripts/engine.py: get_dynamic_map(self)
+machine_driver_scripts/engine.py: get_warnings(self, params)
+`
 
 # Using Drona Composer
 Drona Composer provides a 100% graphical interface to create and run any workflow without the need to write a Slurm script or even be aware of Slurm syntax. It guides you to provide the relevant information to generate and submit a job for many different workflows and environments. 
