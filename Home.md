@@ -13,12 +13,6 @@ This will install all the Python dependencies in requirements.txt. It will also 
 
 Drona Composer will check a specific user directory for environments. On HPRC clusters the location is /scratch/users/$USER. IF the cluster you are installing it on uses a different location, you will need to update the following functions in file: **views/job_composer.py**
 
-
-`def add_environment():
-def _get_environments(): `
-
-
-
 ```
 def add_environment():
 def _get_environments(): 
