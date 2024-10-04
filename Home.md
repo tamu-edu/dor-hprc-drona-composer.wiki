@@ -9,7 +9,9 @@ Drona Composer is a Passenger Phusion app. Instead of using Ruby/RoR it uses Rea
 ```
 This will install all the Python dependencies in requirements.txt. It will also create the environments directory
 
-`./setup`
+`
+./setup
+`
 
 
 # Using Drona Composer
