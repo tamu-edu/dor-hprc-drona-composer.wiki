@@ -1,6 +1,6 @@
 # Setup
 
-## Setup as an OOD passenger app
+## OOD passenger app
 
 Drona Composer is a Passenger Phusion app. Instead of using Ruby/RoR it uses React/Flask, so before you can use Drona Composer you need to run setup to install the dependencies. After cloning the repo inside OOD (either sys or dev directory), enther the Drona Composer directory and run the following command:
 
