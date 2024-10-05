@@ -40,9 +40,13 @@ If you use a different location for tmp, you need to update these functions with
 
 The config.yml file contains the entry **modules_db_path: "/sw/hprc/sw/dor-hprc-tools-dashboard-utils/bin/"** This variable is used by the module form element. This is the only element that depends on an external script that retrieves available modules. The script will be available through another git repository.
 
+#### Retrieving Clustername
+
+the setup script retrieves the name of the cluster by calling a custom script named **clustername**. On non-hprc clusters you might need to update setup.sh to set the clustername. The name doesn't really matter.
+
 ## Setting up Environments
 
-Drona composer will check for system environments in the **environments** directory. When you first install Drona Composer this directory is empty. You can add some 
+Drona Composer will check for system environments in the **environments** directory. When you first install Drona Composer, this directory will be empty. We recommend adding at least the Generic environment. You can find examples of the Generic env in directory **environments-repo/<clustername>** You can copy this directory, update the various declaration files to match your particular situation and then copy the update env to the **environments** directory.
 
 # Using Drona Composer
 Drona Composer provides a 100% graphical interface to create and run any workflow without the need to write a Slurm script or even be aware of Slurm syntax. It guides you to provide the relevant information to generate and submit a job for many different workflows and environments. 
