@@ -60,7 +60,7 @@ The screenshot above shows system environments in black and environments in your
 
 ### Drona Input Form
 
-Once you select an environment, additional fields relevant to the selected environment will become visible. In this case, we will show the Generic environment. The Generic environment is the most flexible, allowing you to create any job script. The next screenshot shows the expanded form, to guide you in providing all the relevant information.  
+Once you select an environment, additional fields relevant to that environment will become visible. In this case, we will show the Generic environment. The Generic environment is the most flexible, allowing you to create any job script. The next screenshot shows the expanded form to guide you in providing all the relevant information.  
 
 ![Generic](https://hprc.tamu.edu/kb/assets/images/drona_env_Generic.png)
 
@@ -81,7 +81,7 @@ The preview window contains various components,
 
 #### Warning Pane
 
-Drona composer will analyze the provided input values to make sure there are no mistakes or inconsistencies. The warning pane can also show environment-specific messages to assist you. For example, in the screenshot the warning shows that a GPU was requested for 4 days. However, on ACES, the maximum wall time to request a GPU is two days.
+Drona composer will analyze the provided input values to ensure there are no mistakes or inconsistencies. The warning pane can also show environment-specific messages to assist you. For example, in the screenshot, the warning shows that a GPU was requested for 4 days. However, the maximum wall time to request a GPU on ACES is two days.
 
 #### Generated script tabs
 
@@ -90,11 +90,11 @@ Drona Composer will generate the job scripts based on your input. It will insert
 
 ### Importing Drona Composer Environments
 
-HPRC provides environments from a variety of research areas. These environments are available in a repository that you can import. Next to the environments dropdown, you will find a button with a **+** button. If you click this button, a new window will pop up with available environments you can import. The next image shows a screenshot of the import window.
+HPRC provides environments from a variety of research areas. These environments are available in a repository that you can import. Next to the environments dropdown, you will find a button with a **+** button. If you click this button, a new window with available environments you can import will pop up. The following image shows a screenshot of the import window.
 
 ![Environments](https://hprc.tamu.edu/kb/assets/images/drona_import.png)
 
-To import an environment, just click the add buton and Drona Composer will copy the environment to $SCRATCH/drona_composer/environments. 
+To import an environment, click the add button, and Drona Composer will copy the environment to $SCRATCH/drona_composer/environments. 
 
 ### Demo of Drona Composer
 
@@ -103,7 +103,7 @@ To see Drona Composer in action, please check out a [Drona Composer Demo](https:
 
 # Creating Custom Workflows
 
-One feature of Drona Composer is that researchers can create their own environments. An environment consists of a few specification files. The next sections will discuss how to create a custom environment.    
+One feature of Drona Composer is that researchers can create their environments. An environment consists of a few specification files. The following sections will discuss how to create a custom environment.    
 
 ### Elements of a Workflow
 
@@ -113,16 +113,16 @@ Aside from the system directory, Drona composer will search **$SCRATCH/drona_com
 * schemas.json 
 * maps.json 
 * template.txt
-* driver.sh (potentially optional in future)
+* driver.sh (potentially optional in future release)
 * utils.py (optional)
 
-The composer engine orchestrates the whole process. It will process File schemas.json (the File declaring all the form elements) and generate the expanded form. Once the researcher clicks the preview button, the composer engine maps input values to placeholder strings using the mapping in File maps.json. Finally, the engine replaces the placeholders in the template and diver files with actual string values.
+The composer engine orchestrates the whole process. It will process file schemas.json (the file declaring all the form elements) and generates the expanded form. Once the researcher clicks the preview button, the composer engine maps input values to placeholder strings using the mapping in File maps.json. Finally, the engine replaces the placeholders in the template and diver files with actual string values.
 
-The next few sections will discuss in detail how Drona Composer processes these files to generate and submit a job script.  
+The following sections will detail how Drona Composer processes these files to generate and submit a job script.  
 
 ### Creating the Form
 
-The form contents are declared in File **schema.json**, in the environment's directory. This File contains all the individual elements that will be shown in the form. Every element will have the following minimum structure 
+The form contents are declared in File **schema.json**, in the environment's directory. This File contains all the individual elements shown in the form. Every element will have the following minimum structure. 
 
 
     "<ElementName>": {
@@ -134,7 +134,7 @@ The form contents are declared in File **schema.json**, in the environment's dir
 
 **ElementName** identifies the element. It's recommended that you provide a descriptive name. The **type** field designates the type of element. Every element has an assigned **label** that will be shown in the form together with the component. The **name** field designates the variable name that will store the value the researcher enters in the form. For example, in a number element (discussed next), the researcher might enter a value of 100. That value will be stored in variable **varName**. The **help** field provides an option to show additional information when hovering over the label. The **help** field is optional (in theory, the name and label fields are also optional) 
 
-Every Drona Composer Form element will have additional fields. For a full list of elements, check [the form elements](DronaFormElems.md) page for a list of all available form elements.
+Every Drona Composer Form element will have custom fields. Check [the form elements](DronaFormElems.md) page for a list of all available form elements.
 
 For an actual production example, check out [schema.json](https://hprc.tamu.edu/kb/User-Guides/Portal/Drona_composer/schema.json) from the Generic environment that is part of ACES Drona composer 
 
