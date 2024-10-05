@@ -2,7 +2,7 @@
 
 ## OOD passenger app
 
-Drona Composer is a Passenger Phusion app. Instead of using Ruby/RoR it uses React/Flask, so before you can use Drona Composer you need to run setup to install the dependencies. After cloning the repo inside OOD (either sys or dev directory), enther the Drona Composer directory and run the following command:
+Drona Composer is also a Passenger Phusion app using React/Flask. Before you can use Drona Composer you need to run setup to install the dependencies. After cloning the repo inside OOD (either sys or dev directory), enter the Drona Composer directory and run the following command:
 
 ```
 ./setup
@@ -11,14 +11,7 @@ This will install all the Python dependencies in requirements.txt. It will also 
 
 ### Potential Installation Issues
 
-Drona Composer will check a specific user directory for environments. On HPRC clusters the location is /scratch/users/$USER. IF the cluster you are installing it on uses a different location, you will need to update the following functions in file: **views/job_composer.py**
-
-```
-def add_environment():
-def _get_environments(): 
-```
-
-and replace line:
+Drona Composer will check a specific user directory for environments. On HPRC clusters, this location is /scratch/users/$USER. If the cluster you are installing it on uses a different location, you will need to update functions **def add_environment()**  and **def _get_environments()** in file: **views/job_composer.py** and replace:
 
 ```
 user_envs_path = f"/scratch/user/{os.getenv('USER')}/drona_composer/environments"
@@ -26,7 +19,7 @@ user_envs_path = f"/scratch/user/{os.getenv('USER')}/drona_composer/environments
 
 with the correct location on your cluster.
 
-Drona Composer will also use the /tmp dir to store temporary information. On HPRC clusters this is just **/tmp**. and this is hardcoded in functions:
+Drona Composer will also use the /tmp dir to store temporary information. On HPRC clusters, this is just **/tmp**, hard coded in functions:
 
 ```
 machine_driver_scripts/utils.py: drona_add_additional_file(additional_file, preview_name = "", preview_order = 0)
