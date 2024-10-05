@@ -7,7 +7,7 @@ Drona Composer is also a Passenger Phusion app using React/Flask. Before you can
 ```
 ./setup
 ```
-This will install all the Python dependencies in requirements.txt. It will also create the **environments** directory.
+This will install all the Python dependencies in requirements.txt. It will also create the **environments** directory. After running the setup script the app should be ready tp use. The first time you run the app, it will show the common "Initialize App" screen.
 
 ### Potential Installation Issues
 
@@ -40,6 +40,9 @@ If you use a different location for tmp, you need to update these functions with
 
 The config.yml file contains the entry **modules_db_path: "/sw/hprc/sw/dor-hprc-tools-dashboard-utils/bin/"** This variable is used by the module form element. This is the only element that depends on an external script that retrieves available modules. The script will be available through another git repository.
 
+## Setting up Environments
+
+Drona composer will check for system environments in the **environments** directory. When you first install Drona Composer this directory is empty. You can add some 
 
 # Using Drona Composer
 Drona Composer provides a 100% graphical interface to create and run any workflow without the need to write a Slurm script or even be aware of Slurm syntax. It guides you to provide the relevant information to generate and submit a job for many different workflows and environments. 
