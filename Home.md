@@ -50,7 +50,7 @@ Drona Composer will check for system environments in the **environments** direct
 
 ## Setting up Import Feature
 
-Researchers can "import" new environments to their local storage. Right now, all available environments are stored locally inside the repo in directory **environments-repo/<clustername> (where clustername was dissuced above). You are welcome to provide more environments in this directory for researchers to "import". 
+Researchers can "import" new environments to their local storage. Right now, all environments available to import are stored locally inside the repo in directory **environments-repo/<clustername> (where clustername was dissuced above). You are welcome to provide more environments in this directory for researchers to "import". 
 
 # Using Drona Composer
 Drona Composer provides a 100% graphical interface to create and run any workflow without the need to write a Slurm script or even be aware of Slurm syntax. It guides you to provide the relevant information to generate and submit a job for many different workflows and environments. 
