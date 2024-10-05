@@ -30,6 +30,8 @@ machine_driver_scripts/engine.py: set_dynamic_additional_files(self, env_path, p
 machine_driver_scripts/engine.py: get_dynamic_map(self)
 machine_driver_scripts/engine.py: get_warnings(self, params)
 ```
+If you use a different location for tmp, you need to update these functions with the correct tmp location.
+
 
 # Using Drona Composer
 Drona Composer provides a 100% graphical interface to create and run any workflow without the need to write a Slurm script or even be aware of Slurm syntax. It guides you to provide the relevant information to generate and submit a job for many different workflows and environments. 
