@@ -11,6 +11,8 @@ This will install all the Python dependencies in requirements.txt. It will also 
 
 ### Potential Installation Issues
 
+#### User Directories
+
 Drona Composer will check a specific user directory for environments. On HPRC clusters, this location is /scratch/users/$USER. If the cluster you are installing it on uses a different location, you will need to update functions **def add_environment()**  and **def _get_environments()** in file: **views/job_composer.py** and replace:
 
 ```
@@ -19,7 +21,9 @@ user_envs_path = f"/scratch/user/{os.getenv('USER')}/drona_composer/environments
 
 with the correct location on your cluster.
 
-Drona Composer will also use the /tmp dir to store temporary information. On HPRC clusters, this is just **/tmp**, hard coded in functions:
+#### TMP directory
+
+Drona Composer will use the /tmp dir to store temporary information. On HPRC clusters, this is just **/tmp**, hard coded in functions:
 
 ```
 machine_driver_scripts/utils.py: drona_add_additional_file(additional_file, preview_name = "", preview_order = 0)
@@ -31,6 +35,10 @@ machine_driver_scripts/engine.py: get_dynamic_map(self)
 machine_driver_scripts/engine.py: get_warnings(self, params)
 ```
 If you use a different location for tmp, you need to update these functions with the correct tmp location.
+
+#### Config.yml file
+
+The config.yml file contains the entry **modules_db_path: "/sw/hprc/sw/dor-hprc-tools-dashboard-utils/bin/"** This variable is used by the module form element. This is the only element that depends on an external script that retrieves available modules. The script will be available through another git repository.
 
 
 # Using Drona Composer
