@@ -191,7 +191,7 @@ For an actual production example check out the [template.txt](https://hprc.tamu.
 
 Drona composer provides an option to add warnings to the preview window. This can be used to provide feedback to the researcher based on values entered in the form, for example, on the ACES clusters the maximum walltime for PVC jobs (i.e. jobs where the researcher requests a PVC GPU) is 2 days. The screenshot below shows the warning when the researcher requests one or multiple PVC GPUs and a five-day walltime.
 
-![Drona Warning](/kb/assets/images/drona_warning.png)
+![Drona Warning](https://hprc.tamu.edu//kb/assets/images/drona_warning.png)
 
 To add the warning, you can call the following convenience function inside any Python function definition in utils.py
 
