@@ -132,13 +132,13 @@ Aside from the system directory, Drona composer will search **$SCRATCH/drona_com
 * driver.sh (potentially optional in future release)
 * utils.py (optional)
 
-The composer engine orchestrates the whole process. It will process file schemas.json (the file declaring all the form elements) and generates the expanded form. Once the researcher clicks the preview button, the composer engine maps input values to placeholder strings using the mapping in File maps.json. Finally, the engine replaces the placeholders in the template and diver files with actual string values.
+The composer engine orchestrates the whole process. It will process file schemas.json (the file declaring all the form elements) and generates the expanded form. Once the researcher clicks the preview button, the composer engine maps input values to placeholder strings using the mapping in file maps.json. Finally, the engine replaces the placeholders in the template and driver files with actual string values.
 
 The following sections will detail how Drona Composer processes these files to generate and submit a job script.  
 
 ### Creating the Form
 
-The form contents are declared in File **schema.json**, in the environment's directory. This File contains all the individual elements shown in the form. Every element will have the following minimum structure. 
+The form contents are declared in file **schema.json**, in the environment's directory. This file contains all the individual elements shown in the form. Every element will have the following minimum structure. 
 
 
     "<ElementName>": {
@@ -265,7 +265,7 @@ In the above example, if the researcher selected a PVC GPU, it will include a sp
 
 ### Adding additional mappings
 
-A previous section discussed the mapping from input values the researcher provided in the form to placeholders that will be substituted in the template files (e.g., template.txt and driver.sh). The mapping is defined in File **maps.json**. Drona also provides a function to add dynamic mappings. This is very useful for cases where multiple placeholders depend on similar input variables and conditions. To add mappings dynamically, use the following function
+A previous section discussed the mapping from input values the researcher provided in the form to placeholders that will be substituted in the template files (e.g., template.txt and driver.sh). The mapping is defined in file **maps.json**. Drona also provides a function to add dynamic mappings. This is very useful for cases where multiple placeholders depend on similar input variables and conditions. To add mappings dynamically, use the following function
 
 
     
