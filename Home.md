@@ -150,7 +150,7 @@ The form contents are declared in file **schema.json**, in the environment's dir
 
 **ElementName** identifies the element. It's recommended that you provide a descriptive name. The **type** field designates the type of element. Every element has an assigned **label** that will be shown in the form together with the component. The **name** field designates the variable name that will store the value the researcher enters in the form. For example, in a number element (discussed next), the researcher might enter a value of 100. That value will be stored in variable **varName**. The **help** field provides an option to show additional information when hovering over the label. The **help** field is optional (in theory, the name and label fields are also optional) 
 
-Every Drona Composer Form element will have custom fields. Check [the form elements](DronaFormElems.md) page for a list of all available form elements.
+Every Drona Composer Form element will have custom fields. Check [the form elements](https://hprc.tamu.edu/kb/User-Guides/Portal/Drona_composer/DronaFormElems/index.html) page for a list of all available form elements.
 
 For an actual production example, check out [schema.json](https://hprc.tamu.edu/kb/User-Guides/Portal/Drona_composer/schema.json) from the Generic environment that is part of ACES Drona composer 
 
